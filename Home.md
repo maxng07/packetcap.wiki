@@ -14,7 +14,7 @@ Options:
 
 PacketCap uses google/gopacket module for decoding packet with BPF filter and writing captured packet into pcap format file.
 
-"-r" flag allows the captured packet to be send to a remote target using UDP. Possible use-case is for large scale deployment of servers or in containers where filtered traffic needs to be streamed to remote Centralised Monitoring server to have a better understanding what is going in the network. The code basically copy stringified packet.Dump() into the UDP connection.
+"-r" flag allows the captured packet to be send to a remote target using UDP. Possible use-case is for large scale deployment of servers or in containers where filtered traffic needs to be streamed to remote Centralised Monitoring server to have a better understanding what is going in the network. The code basically copy stringified packet.Dump() into the established UDP socket.
 
 Usage Example:
 pcap -f "ip and udp port 53 and tcp port 53" -r 127.0.0.1:5555 en0
@@ -30,5 +30,5 @@ You can also pipe the standard output to file.
 
 4. Using wireshark udpdump listener interface and have option to write the stream data into pcap file.
 
-As the capture packet are being send using udp, it is not being encrypted. The stringified data are exposed. The plan is to add DTLS and gRPC as remote target, so the transport are encrypted. This will also mean the remote end needs to support DTLS and gRPC listener.
+As the capture packet are being send using udp, the udp transport is not encrypted. The stringified data are exposed and possibly face the risk of MITM if send on a remote network. The plan is to add DTLS and gRPC as remote target, so the transport are encrypted. This will also mean the remote end needs to support DTLS and gRPC listener.
 
