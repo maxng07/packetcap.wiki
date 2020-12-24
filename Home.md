@@ -32,3 +32,5 @@ You can also pipe the standard output to file.
 
 As the capture packet are being send using udp, the udp transport is not encrypted. The stringified data are exposed and possibly face the risk of MITM if send on a remote network. The plan is to add DTLS and gRPC as remote target, so the transport are encrypted. This will also mean the remote end needs to support DTLS and gRPC listener.
 
+Testing has been done on MAC and Linux machine, sending traffic vice versa with netcat, tshark, tcpdump and wireshark udpdump as listener.
+
